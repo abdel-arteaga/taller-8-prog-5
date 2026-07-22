@@ -1,31 +1,87 @@
 {
-  "name": "taller-8",
-  "image": "288638162072.dkr.ecr.us-east-2.amazonaws.com/taller8:latest",
-  "cpu": 0,
-  "portMappings": [
-    {
-      "containerPort": 5000,
-      "hostPort": 5000,
-      "protocol": "tcp",
-      "name": "taller-8-5000-tcp",
-      "appProtocol": "http"
-    }
-  ],
-  "essential": true,
-  "environment": [],
-  "environmentFiles": [],
-  "mountPoints": [],
-  "volumesFrom": [],
-  "ulimits": [],
-  "logConfiguration": {
-    "logDriver": "awslogs",
-    "options": {
-      "awslogs-group": "/ecs/taller-8-task",
-      "awslogs-create-group": "true",
-      "awslogs-region": "us-east-2",
-      "awslogs-stream-prefix": "ecs"
+    "taskDefinitionArn": "arn:aws:ecs:us-east-2:288638162072:task-definition/taller-8-task:4",
+    "containerDefinitions": [
+        {
+            "name": "taller-8",
+            "image": "288638162072.dkr.ecr.us-east-2.amazonaws.com/taller8:latest",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "containerPort": 5000,
+                    "hostPort": 5000,
+                    "protocol": "tcp",
+                    "name": "taller-8-5000-tcp",
+                    "appProtocol": "http"
+                }
+            ],
+            "essential": true,
+            "environment": [],
+            "environmentFiles": [],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "ulimits": [],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/taller-8-task",
+                    "awslogs-create-group": "true",
+                    "awslogs-region": "us-east-2",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+            "systemControls": []
+        }
+    ],
+    "family": "taller-8-task",
+    "executionRoleArn": "arn:aws:iam::288638162072:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "revision": 4,
+    "volumes": [],
+    "status": "ACTIVE",
+    "requiresAttributes": [
+        {
+            "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+        },
+        {
+            "name": "ecs.capability.execution-role-awslogs"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.ecr-auth"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
+        },
+        {
+            "name": "ecs.capability.execution-role-ecr-pull"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
+        },
+        {
+            "name": "ecs.capability.task-eni"
+        },
+        {
+            "name": "com.amazonaws.ecs.capability.docker-remote-api.1.29"
+        }
+    ],
+    "placementConstraints": [],
+    "compatibilities": [
+        "EC2",
+        "MANAGED_INSTANCES",
+        "FARGATE"
+    ],
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
     },
-    "secretOptions": []
-  },
-  "systemControls": []
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "registeredAt": "2026-07-22T06:49:29.429Z",
+    "registeredBy": "arn:aws:iam::288638162072:root",
+    "enableFaultInjection": false,
+    "tags": []
 }
